@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0xe871BD1852370c4e4D17f2bFf62dbEAE8B36E7D0",
+  "deployedAt": "2026-11-28T12:58:12.715Z",
+  "contracts": {
+    "MarvelVerseToken": "0xc4541c2d1FC2c2B1A2d563Deb7fbde68c308a26f",
+    "MarvelHeroNFT": "0xEA9890623C8484D1b8284235fb0F9455a5C41375",
+    "MarvelVerse": "0x9D3E364A9799AbB8DAbcbF5f7D4605093DA3B2d9"
+  }
+}

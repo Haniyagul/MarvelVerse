@@ -1,0 +1,22 @@
+{
+  "name": "marvelverse",
+  "version": "1.0.0",
+  "description": "MarvelVerse - a superhero-inspired Web3 dApp with an ERC-20 token (MVT), on-chain missions, rewards, leaderboard and ERC-721 hero collectibles. University educational project.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "frontend": "http-server frontend -p 5500 -c-1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17",
+    "http-server": "^14.1.1"
+  }
+}

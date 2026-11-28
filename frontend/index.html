@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARVELVERSE — Enter the Universe. Own Your Power.</title>
+  <meta name="description"
+    content="MarvelVerse: a superhero-inspired Web3 dApp on Ethereum Sepolia. Complete missions, earn MVT tokens and mint on-chain hero collectibles. Educational project." />
+  <meta name="theme-color" content="#0d0d10" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo" aria-label="MarvelVerse home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="none" stroke="currentColor" stroke-width="3" />
+          <path d="M13 34 V15 L24 27 L35 15 V34" fill="none" stroke="#e0252b" stroke-width="4"
+            stroke-linejoin="miter" />
+        </svg>
+        <span class="logo-text">MARVEL<span>VERSE</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#missions">Missions</a>
+        <a href="#token">Token</a>
+        <a href="#heroes">Heroes</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="network-pill" id="networkPill" title="Current network">
+          <span class="dot"></span><span id="networkPillText">Offline</span>
+        </span>
+        <button class="btn btn-primary btn-connect" id="connectBtn" type="button">
+          <span class="btn-label">CONNECT WALLET</span>
+        </button>
+        <button class="btn btn-icon" id="disconnectBtn" type="button" title="Disconnect wallet"
+          aria-label="Disconnect wallet" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="alert-banner" id="alertBanner" role="alert" hidden>
+    <div class="alert-inner">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+      <span id="alertText">Wrong network detected.</span>
+      <button class="btn btn-small btn-primary" id="switchNetworkBtn" type="button">Switch to Sepolia</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-bar"></span>GUARDIAN COMMAND CENTER</p>
+          <h1 class="hero-title">ENTER THE <span class="accent">MARVELVERSE</span></h1>
+          <p class="hero-sub">Your wallet. Your power. Your universe.</p>
+          <p class="hero-desc">
+            A decentralized superhero ecosystem on Ethereum. Complete missions, earn
+            <strong>MVT</strong> tokens, climb the Guardian leaderboard and mint fully on-chain hero collectibles.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-lg" id="heroConnectBtn" type="button">Connect Wallet</button>
+            <a href="#missions" class="btn btn-outline btn-lg">Explore Missions</a>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><span class="stat-label">Missions</span><span class="stat-value"
+                id="statMissions">—</span></div>
+            <div class="stat-card"><span class="stat-label">MVT Supply</span><span class="stat-value"
+                id="statSupply">—</span></div>
+            <div class="stat-card"><span class="stat-label">Minted</span><span class="stat-value"
+                id="statHeroes">—</span></div>
+            <div class="stat-card"><span class="stat-label">Guardians</span><span class="stat-value"
+                id="statGuardians">—</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-frame">
+            <img src="assets/hero-guardian.jpg" alt="Original armored guardian hero artwork" width="896"
+              height="1200" />
+            <div class="scanline" aria-hidden="true"></div>
+            <div class="visual-caption">
+              <span>Iron Guardian <b>MK-VII</b></span>
+              <span><span class="pulse-dot"></span>Sepolia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="telemetry-strip" aria-label="Live blockchain telemetry">
+      <div class="container telemetry-grid">
+        <div class="tel-item">
+          <span class="tel-k">Network</span>
+          <span class="tel-v"><span class="pulse-dot"></span><span id="telNetwork">Sepolia</span></span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-k">Reward Pool</span>
+          <span class="tel-v" id="telPool">—</span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-k">Missions Online</span>
+          <span class="tel-v" id="telMissions">—</span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-k">Standards</span>
+          <span class="tel-v">ERC-20 · ERC-721</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="profile" aria-label="Guardian profile">
+      <div class="container">
+        <div class="profile-panel panel" id="profilePanel">
+          <div class="profile-locked" id="profileLocked">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="10" y="21" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="3" />
+              <path d="M16 21v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <div>
+              <h3>Guardian profile locked</h3>
+              <p>Connect MetaMask on the Sepolia network to load your on-chain identity, balance and missions.</p>
+            </div>
+            <button class="btn btn-primary" id="profileConnectBtn" type="button">Connect Wallet</button>
+          </div>
+
+          <div class="profile-grid" id="profileGrid" hidden>
+            <div class="profile-id">
+              <div class="avatar" id="profileAvatar" aria-hidden="true"></div>
+              <div>
+                <div class="profile-label-row">
+                  <span class="label">Guardian Wallet</span>
+                  <span class="rank-badge" id="profileRank">Recruit</span>
+                </div>
+                <div class="profile-addr-row">
+                  <span class="value mono" id="profileAddress">—</span>
+                  <button class="copy-btn" id="copyAddressBtn" type="button" title="Copy wallet address"
+                    aria-label="Copy wallet address">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor"
+                        stroke-width="2" />
+                      <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="sub" id="profileNetwork">—</span>
+              </div>
+            </div>
+            <div class="profile-stat">
+              <span class="label">MVT Balance</span>
+              <span class="value" id="profileBalance">—</span>
+              <div class="energy-bar"><span id="profileBalanceBar" style="--fill: 0%"></span></div>
+            </div>
+            <div class="profile-stat"><span class="label">Missions</span><span class="value"
+                id="profileMissions">—</span></div>
+            <div class="profile-stat"><span class="label">Rewards Earned</span><span class="value"
+                id="profileRewards">—</span></div>
+            <div class="profile-stat"><span class="label">Reputation</span><span class="value"
+                id="profilePoints">—</span></div>
+            <div class="profile-stat"><span class="label">Heroes Owned</span><span class="value"
+                id="profileHeroes">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="issue">ISSUE #01</span>
+          <h2>MISSION <span class="accent">CONTROL</span></h2>
+          <p>Each mission can be completed once per wallet. Completing a mission locks your reward and reputation
+            on-chain, then you claim your MVT.</p>
+        </div>
+        <div class="toolbar-row">
+          <div class="toolbar" id="missionFilter" role="group" aria-label="Filter missions">
+            <button class="chip on" type="button" data-filter="all">All</button>
+            <button class="chip" type="button" data-filter="open">To do</button>
+            <button class="chip" type="button" data-filter="claimable">Claimable</button>
+            <button class="chip" type="button" data-filter="done">Done</button>
+          </div>
+          <div class="mission-progress" id="missionProgressWrap" hidden>
+            <div class="mission-progress-head">
+              <span class="label">Campaign Progress</span>
+              <span class="mono" id="missionProgressText">0 / 4</span>
+            </div>
+            <div class="energy-bar green"><span id="missionProgressBar" style="--fill: 0%"></span></div>
+          </div>
+        </div>
+        <div class="missions-grid" id="missionsGrid">
+          <div class="empty-state">Loading missions from the blockchain…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="token">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="issue">ISSUE #02</span>
+          <h2>MVT <span class="accent">ENERGY CORE</span></h2>
+          <p>MarvelVerse Token (MVT) is a standard ERC-20 token. It powers mission rewards and hero minting.</p>
+        </div>
+
+        <div class="token-grid">
+          <div class="panel token-panel reveal">
+            <div class="token-core" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" class="ring ring-outer" />
+                <circle cx="60" cy="60" r="42" class="ring ring-inner" />
+                <polygon points="60,26 89,43 89,77 60,94 31,77 31,43" class="core-hex" />
+                <path d="M45 74 V48 L60 64 L75 48 V74" class="core-m" />
+              </svg>
+            </div>
+            <span class="label">Your Balance</span>
+            <div class="token-balance"><span id="tokenBalance">—</span> <small>MVT</small></div>
+            <dl class="token-facts">
+              <div>
+                <dt>Token</dt>
+                <dd>MarvelVerse Token</dd>
+              </div>
+              <div>
+                <dt>Symbol</dt>
+                <dd id="tokenSymbol">MVT</dd>
+              </div>
+              <div>
+                <dt>Decimals</dt>
+                <dd id="tokenDecimals">18</dd>
+              </div>
+              <div>
+                <dt>Total Supply</dt>
+                <dd id="tokenSupply">—</dd>
+              </div>
+              <div>
+                <dt>Reward Pool</dt>
+                <dd id="rewardPool">—</dd>
+              </div>
+              <div>
+                <dt>Contract</dt>
+                <dd>
+                  <a id="tokenContractLink" class="mono" href="#" target="_blank" rel="noopener">—</a>
+                  <button class="copy-btn" id="copyContractBtn" type="button" title="Copy address"
+                    aria-label="Copy contract address">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor"
+                        stroke-width="2" />
+                      <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                  </button>
+                </dd>
+              </div>
+            </dl>
+            <div class="pool-meter">
+              <div class="pool-meter-head">
+                <span class="label">Reward Pool Reserve</span>
+                <span class="mono muted" id="poolPct">—</span>
+              </div>
+              <div class="energy-bar blue"><span id="poolBar" style="--fill: 0%"></span></div>
+            </div>
+            <div class="token-actions">
+              <button class="btn btn-outline btn-small" id="addTokenBtn" type="button">Add MVT to MetaMask</button>
+            </div>
+          </div>
+
+          <form class="panel transfer-panel reveal" id="transferForm" novalidate>
+            <h3>Transfer MVT</h3>
+            <p class="muted">Send MVT to any Ethereum address. This is a real ERC-20 <code>transfer()</code> on Sepolia.
+            </p>
+            <label for="recipientInput">Recipient address</label>
+            <input id="recipientInput" class="input mono" type="text" placeholder="0x…" autocomplete="off"
+              spellcheck="false" />
+            <label for="amountInput">Amount</label>
+            <div class="input-group">
+              <input id="amountInput" class="input" type="number" min="0" step="any" placeholder="0.0" />
+              <button class="btn btn-ghost btn-small" type="button" id="maxBtn">MAX</button>
+              <span class="input-suffix">MVT</span>
+            </div>
+            <div class="preset-row" id="amountPresets" role="group" aria-label="Quick transfer amounts">
+              <button class="chip" type="button" data-preset="10">10 MVT</button>
+              <button class="chip" type="button" data-preset="50">50 MVT</button>
+              <button class="chip" type="button" data-preset="100">100 MVT</button>
+              <button class="chip" type="button" data-preset="max">MAX</button>
+            </div>
+            <p class="form-hint" id="transferHint" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" id="transferBtn" type="submit">Send MVT</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="heroes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="issue">ISSUE #03</span>
+          <h2>HERO <span class="accent">COLLECTION</span></h2>
+          <p>Mint original ERC-721 heroes using MVT. Artwork and metadata are generated 100% on-chain. Minting takes two
+            MetaMask confirmations: approve MVT, then mint.</p>
+        </div>
+        <div class="toolbar" role="group" aria-label="Filter heroes">
+          <span id="heroFilter" style="display:contents">
+            <button class="chip on" type="button" data-filter="all">All</button>
+            <button class="chip" type="button" data-filter="tier:0">Recruit</button>
+            <button class="chip" type="button" data-filter="tier:1">Hero</button>
+            <button class="chip" type="button" data-filter="tier:2">Super Hero</button>
+            <button class="chip" type="button" data-filter="tier:3">Legendary</button>
+            <button class="chip" type="button" data-filter="afford">Affordable</button>
+          </span>
+          <select class="select" id="heroSort" aria-label="Sort heroes">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="power">Power: Highest</option>
+          </select>
+        </div>
+        <div class="heroes-grid" id="heroesGrid">
+          <div class="empty-state">Loading hero catalogue…</div>
+        </div>
+
+        <div class="subsection-head">
+          <h3>MY <span class="accent">HEROES</span></h3>
+          <span class="muted" id="myHeroesCount"></span>
+        </div>
+        <div class="collection-grid" id="collectionGrid">
+          <div class="empty-state">Connect your wallet to view your heroes.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leaderboard">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="issue">ISSUE #04</span>
+          <h2>GUARDIAN <span class="accent">LEADERBOARD</span></h2>
+          <p>Ranked by reputation points stored in the MarvelVerse smart contract. Missions grant 100–250 points by
+            tier; each hero mint grants 25 points.</p>
+        </div>
+        <div class="panel table-panel reveal">
+          <div class="table-wrap">
+            <table class="leaderboard">
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Wallet</th>
+                  <th scope="col">Points</th>
+                  <th scope="col">Missions</th>
+                  <th scope="col">Rewards Earned</th>
+                  <th scope="col">Heroes</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody">
+                <tr>
+                  <td colspan="6" class="empty-cell">Loading leaderboard…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span class="muted" id="leaderboardMeta"></span>
+            <button class="btn btn-ghost btn-small" id="refreshBoardBtn" type="button">Refresh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="issue">ISSUE #05</span>
+          <h2>ABOUT <span class="accent">MARVELVERSE</span></h2>
+          <p>How the universe works, explained simply.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-card reveal">
+            <span class="about-num">01</span>
+            <h3>What is MarvelVerse?</h3>
+            <p>A decentralized application where superhero fans connect a crypto wallet, take on missions and collect
+              heroes. All important data lives in smart contracts on Ethereum Sepolia, not on a private server.</p>
+          </article>
+          <article class="panel about-card reveal">
+            <span class="about-num">02</span>
+            <h3>How the token works</h3>
+            <p>MVT is an ERC-20 token with a fixed supply of 1,000,000 and 18 decimals. Half the supply funds the
+              mission reward pool inside the MarvelVerse contract. MVT can be transferred freely and spent to mint
+              heroes.</p>
+          </article>
+          <article class="panel about-card reveal">
+            <span class="about-num">03</span>
+            <h3>How missions work</h3>
+            <p><em>Complete</em> a mission to lock its reward and earn reputation, then <em>Claim</em> to receive MVT.
+              The contract records completions per wallet address, so each reward can be claimed only once.</p>
+          </article>
+          <article class="panel about-card reveal">
+            <span class="about-num">04</span>
+            <h3>How NFTs work</h3>
+            <p>Heroes are ERC-721 tokens. You approve MVT, then the MarvelVerse contract collects the price and mints
+              your hero. Each hero's SVG artwork and attributes are generated on-chain.</p>
+          </article>
+          <article class="panel about-card reveal">
+            <span class="about-num">05</span>
+            <h3>Why blockchain?</h3>
+            <p>Rewards, token transfers and hero ownership are recorded on the blockchain
+  and can be checked on Etherscan. Users can view their tokens and NFTs through
+  their connected wallets.</p>
+          </article>
+          <article class="panel about-card disclaimer reveal">
+            <span class="about-num">!</span>
+            <h3>Disclaimer</h3>
+<p>MarvelVerse is an independent university blockchain project created for
+  educational purposes. It is deployed on the Ethereum Sepolia testnet.
+  It is not affiliated with, endorsed by, or sponsored by Marvel Entertainment
+  or Disney. MVT tokens and hero NFTs are for testing and have no real-world
+  monetary value.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="logo">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M13 34 V15 L24 27 L35 15 V34" fill="none" stroke="#e0252b" stroke-width="4" />
+          </svg>
+          <span class="logo-text">MARVEL<span>VERSE</span></span>
+        </a>
+        <p class="footer-tag">"Enter the Universe. Own Your Power."</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a id="githubLink" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a id="contractLink" href="#" target="_blank" rel="noopener">Contract</a>
+        <a id="docsLink" href="#" target="_blank" rel="noopener">Documentation</a>
+      </nav>
+      <p class="footer-legal">Educational university project · Ethereum Sepolia testnet · Not affiliated with Marvel or
+        Disney.</p>
+    </div>
+  </footer>
+
+  <aside class="tx-console" id="txConsole" aria-live="polite" aria-label="Transaction status"></aside>
+
+  <div class="modal" id="revealModal" role="dialog" aria-modal="true" aria-labelledby="revealTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+      <p class="eyebrow"><span class="eyebrow-bar"></span>NEW HERO RECRUITED</p>
+      <h3 id="revealTitle">Hero</h3>
+      <div class="reveal-art" id="revealArt"></div>
+      <div class="reveal-attrs" id="revealAttrs"></div>
+      <a class="btn btn-outline btn-small" id="revealTxLink" href="#" target="_blank" rel="noopener">View
+        transaction</a>
+    </div>
+  </div>
+
+  <script src="assets/vendor/ethers.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
